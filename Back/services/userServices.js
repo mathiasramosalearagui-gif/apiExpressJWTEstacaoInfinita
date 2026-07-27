@@ -3,7 +3,6 @@ import Orders from "../models/Orders.js";
 import Products from "../models/Products.js";
 import bcrypt from "bcryptjs";
 import couponServices from "./couponServices.js";
-import { criarPreferenciaPagamento } from "./paymentServices.js"
 
 const updateMe = async (userId, data) => {
     delete data.role;
@@ -78,7 +77,7 @@ const historyMe = async (userId) => {
         throw error;
     }
 
-    const historyUser = await Orders.find({ userId: userId })
+    const historyUser = await Orders.find({ idUser: userId })
     if (!historyUser) {
         const error = new Error("History not found.")
         error.statusCode = 404;
@@ -218,21 +217,9 @@ const sale = async (userId, productId, data) => {
         }
     )
 
-    const itenForPagament = [
-        {
-            id: product._id.toString(),
-            nome: product.nameOfProduct,
-            quantidade: 1,
-            preco: totalValue
-        }
-    ]
-
-    const idMercadoPago = await criarPreferenciaPagamento(itenForPagament)
-
     return {
         order,
-        message: "Success!",
-        idMercadoPago
+        message: "Success!"
     }
 }
 
