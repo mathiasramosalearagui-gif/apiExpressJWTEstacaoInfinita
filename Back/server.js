@@ -1,5 +1,5 @@
+import 'dotenv/config'//dotenv from "dotenv";
 import express from "express";
-import dotenv from "dotenv";
 import cors from "cors"
 import connectDB from "./config/db.js"
 import authRoutes from "./routes/authRoutes.js";
@@ -8,7 +8,7 @@ import userRoutes from "./routes/userRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js";
 import couponRoutes from "./routes/couponRoutes.js"
 
-dotenv.config();
+//dotenv.config();
         
 const app = express();
 const PORT = process.env.PORT;
